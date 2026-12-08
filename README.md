@@ -8,7 +8,7 @@ Built with TanStack Start, React, TypeScript and Tailwind CSS. Deploys to Cloudf
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
+npm run dev      # http://localhost:8080
 npm test         # unit tests
 npm run build    # production build
 ```

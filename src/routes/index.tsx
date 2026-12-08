@@ -14,13 +14,13 @@ export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "Abhishek Wagh — Full-stack Product Builder" },
+      { title: "Abhishek Wagh - Full-stack Product Builder" },
       {
         name: "description",
         content:
           "Abhishek Wagh is an 18-year-old final-year Computer Engineering diploma student in Mumbai who builds full-stack products.",
       },
-      { property: "og:title", content: "Abhishek Wagh — Full-stack Product Builder" },
+      { property: "og:title", content: "Abhishek Wagh - Full-stack Product Builder" },
       {
         property: "og:description",
         content:
