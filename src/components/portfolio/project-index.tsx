@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/data/projects";
@@ -21,6 +22,8 @@ export function ProjectIndex() {
           to="/projects/$slug"
           params={{ slug: project.slug }}
           className="project-row"
+          data-reveal
+          style={{ "--i": index } as CSSProperties}
           role="listitem"
           aria-label={`${project.name}: ${project.tagline}`}
         >

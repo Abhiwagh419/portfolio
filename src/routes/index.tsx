@@ -9,18 +9,19 @@ import { SiteFooter } from "@/components/portfolio/site-footer";
 import { SiteHeader } from "@/components/portfolio/site-header";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
+import { useDynamicPage } from "@/hooks/use-dynamic-page";
 
 export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "Abhishek Wagh - Full-stack Product Builder" },
+      { title: "Abhishek Wagh — Full-stack Product Builder" },
       {
         name: "description",
         content:
           "Abhishek Wagh is an 18-year-old final-year Computer Engineering diploma student in Mumbai who builds full-stack products.",
       },
-      { property: "og:title", content: "Abhishek Wagh - Full-stack Product Builder" },
+      { property: "og:title", content: "Abhishek Wagh — Full-stack Product Builder" },
       {
         property: "og:description",
         content:
@@ -35,8 +36,10 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  useDynamicPage();
   return (
     <div className="portfolio-site">
+      <div className="scroll-progress" aria-hidden="true" />
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
@@ -94,7 +97,7 @@ function Index() {
         <section id="work" className="portfolio-section site-shell" aria-labelledby="work-heading">
           <SectionLabel title="Work" />
           <div className="section-content">
-            <div className="section-intro">
+            <div className="section-intro" data-reveal>
               <div>
                 <h2 id="work-heading" className="section-heading">
                   Projects built
@@ -118,7 +121,7 @@ function Index() {
         >
           <SectionLabel title="How I build" />
           <div className="section-content build-content">
-            <div className="build-copy">
+            <div className="build-copy" data-reveal>
               <h2 id="build-heading" className="section-heading">
                 I like the parts
                 <br />
@@ -130,23 +133,23 @@ function Index() {
               </p>
             </div>
             <div className="stack-list" aria-label="Tools and technologies">
-              <div className="stack-group">
+              <div className="stack-group" data-reveal>
                 <h3>Languages</h3>
                 <p>JavaScript, TypeScript, Python, Java, C</p>
               </div>
-              <div className="stack-group">
+              <div className="stack-group" data-reveal>
                 <h3>Frontend</h3>
                 <p>React, HTML5, CSS3, Tailwind CSS</p>
               </div>
-              <div className="stack-group">
+              <div className="stack-group" data-reveal>
                 <h3>Backend</h3>
                 <p>Node.js, Express, Flask, REST APIs, JWT</p>
               </div>
-              <div className="stack-group">
+              <div className="stack-group" data-reveal>
                 <h3>Data</h3>
                 <p>PostgreSQL, MongoDB, SQLite, Prisma</p>
               </div>
-              <div className="stack-group">
+              <div className="stack-group" data-reveal>
                 <h3>Tools</h3>
                 <p>Git, GitHub, Postman, PyTorch, OpenCV</p>
               </div>
@@ -161,7 +164,7 @@ function Index() {
         >
           <SectionLabel title="About" />
           <div className="section-content about-content">
-            <div className="portrait-frame">
+            <div className="portrait-frame" data-reveal>
               <img
                 className="portrait-image"
                 src="/portrait.jpg"
@@ -172,7 +175,7 @@ function Index() {
               />
               <span className="portrait-caption">Mumbai, 2026</span>
             </div>
-            <div className="about-copy">
+            <div className="about-copy" data-reveal>
               <h2 id="about-heading" className="section-heading">
                 Student by day.
                 <br />
@@ -186,8 +189,18 @@ function Index() {
                 <span className="eyebrow">Education</span>
                 <p>Diploma in Computer Engineering</p>
                 <p>Government Polytechnic Mumbai, 2024 to 2027</p>
-                <p>Semester 4: 91.33%</p>
-                <p>Class 10: 91.60%</p>
+                <p>
+                  Semester 4:{" "}
+                  <span data-count="91.33" data-decimals="2" data-suffix="%">
+                    91.33%
+                  </span>
+                </p>
+                <p>
+                  Class 10:{" "}
+                  <span data-count="91.6" data-decimals="2" data-suffix="%">
+                    91.60%
+                  </span>
+                </p>
               </div>
             </div>
           </div>
@@ -200,7 +213,7 @@ function Index() {
         >
           <SectionLabel title="Contact" />
           <div className="section-content contact-content">
-            <div className="contact-intro">
+            <div className="contact-intro" data-reveal>
               <h2 id="contact-heading" className="section-heading">
                 Have a good
                 <br />
