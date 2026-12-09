@@ -109,6 +109,7 @@ export function useDynamicPage(pageKey?: string) {
 
     // Hero stamp drifts and tilts with the cursor (mouse devices only)
     const stamp = document.querySelector<HTMLElement>(".hero-stamp");
+    const parallax = document.querySelector<HTMLElement>(".hero-parallax");
     if (stamp && window.matchMedia("(pointer: fine)").matches) {
       const onMove = (e: MouseEvent) => {
         const x = e.clientX / window.innerWidth - 0.5;
@@ -116,6 +117,8 @@ export function useDynamicPage(pageKey?: string) {
         stamp.style.setProperty("--tx", `${(x * 18).toFixed(1)}px`);
         stamp.style.setProperty("--ty", `${(y * 12).toFixed(1)}px`);
         stamp.style.setProperty("--tr", `${(x * 5).toFixed(2)}deg`);
+        parallax?.style.setProperty("--vx", `${(x * -14).toFixed(1)}px`);
+        parallax?.style.setProperty("--vy", `${(y * -10).toFixed(1)}px`);
       };
       window.addEventListener("mousemove", onMove, { passive: true });
       cleanups.push(() => window.removeEventListener("mousemove", onMove));

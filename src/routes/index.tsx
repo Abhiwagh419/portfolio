@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, Github, Instagram, Linkedin, Mail, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { HeroCodeCard } from "@/components/portfolio/hero-code-card";
+import { TechMarquee } from "@/components/portfolio/tech-marquee";
 import { ContactForm } from "@/components/portfolio/contact-form";
 import { CopyEmailButton } from "@/components/portfolio/copy-email-button";
 import { ProjectIndex } from "@/components/portfolio/project-index";
@@ -92,7 +94,9 @@ function Index() {
             <span className="stamp-main">Internships</span>
             <span className="stamp-bottomline">2027, Mumbai</span>
           </aside>
+          <HeroCodeCard />
         </section>
+        <TechMarquee />
 
         <section id="work" className="portfolio-section site-shell" aria-labelledby="work-heading">
           <SectionLabel title="Work" />
