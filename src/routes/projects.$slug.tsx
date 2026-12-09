@@ -7,6 +7,7 @@ import { ScreenshotPlaceholder } from "@/components/portfolio/screenshot-placeho
 import { SiteFooter } from "@/components/portfolio/site-footer";
 import { SiteHeader } from "@/components/portfolio/site-header";
 import { projects } from "@/data/projects";
+import { pageSeo } from "@/lib/seo";
 import { useDynamicPage } from "@/hooks/use-dynamic-page";
 
 export const Route = createFileRoute("/projects/$slug")({
@@ -25,10 +26,10 @@ export const Route = createFileRoute("/projects/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:type", content: "article" },
-        { property: "og:url", content: `/projects/${params.slug}` },
         { name: "twitter:card", content: "summary_large_image" },
+        ...pageSeo(`/projects/${params.slug}`).meta,
       ],
-      links: [{ rel: "canonical", href: `/projects/${params.slug}` }],
+      links: pageSeo(`/projects/${params.slug}`).links,
     };
   },
 });
@@ -65,6 +66,7 @@ function ProjectPage() {
 
   if (!project) return <PortfolioNotFound />;
 
+  const hasScreenshots = project.screenshots.some((shot) => shot.imageUrl);
   const index = projects.findIndex((item) => item.slug === project.slug);
   const previousProject = projects[(index + projects.length - 1) % projects.length];
   const nextProject = projects[(index + 1) % projects.length];
@@ -158,33 +160,71 @@ function ProjectPage() {
             </ul>
           </section>
 
-          <section className="project-gallery" aria-labelledby="gallery-heading" data-reveal>
-            <div className="gallery-heading">
-              <div>
-                <h2 id="gallery-heading">Screenshots</h2>
-              </div>
-              <p className="eyebrow">
-                {String(project.screenshots.length).padStart(2, "0")} frames
-              </p>
-            </div>
-            <div className="gallery-grid">
-              {project.screenshots.map((screenshot, shotIndex) => (
-                <div
-                  className="gallery-tile"
-                  key={screenshot.id}
-                  data-reveal
-                  style={{ "--i": shotIndex } as CSSProperties}
-                >
-                  <ScreenshotPlaceholder
-                    label={`${project.name}: ${screenshot.label}`}
-                    accent={project.accent}
-                    tone={shotIndex}
-                    imageUrl={screenshot.imageUrl}
-                  />
+          {hasScreenshots ? (
+            <section className="project-gallery" aria-labelledby="gallery-heading" data-reveal>
+              <div className="gallery-heading">
+                <div>
+                  <h2 id="gallery-heading">Screenshots</h2>
                 </div>
-              ))}
-            </div>
-          </section>
+                <p className="eyebrow">
+                  {String(project.screenshots.length).padStart(2, "0")} frames
+                </p>
+              </div>
+              <div className="gallery-grid">
+                {project.screenshots.map((screenshot, shotIndex) => (
+                  <div
+                    className="gallery-tile"
+                    key={screenshot.id}
+                    data-reveal
+                    style={{ "--i": shotIndex } as CSSProperties}
+                  >
+                    <ScreenshotPlaceholder
+                      label={`${project.name}: ${screenshot.label}`}
+                      accent={project.accent}
+                      tone={shotIndex}
+                      imageUrl={screenshot.imageUrl}
+                    />
+                  </div>
+                ))}
+              </div>
+            </section>
+          ) : (
+            <section className="project-cta" aria-labelledby="cta-heading" data-reveal>
+              <p className="eyebrow">{project.liveUrl ? "See it running" : "Read the source"}</p>
+              <h2 id="cta-heading">
+                {project.liveUrl ? (
+                  <>
+                    Open <span className="marker-word">{project.name}</span> and try it.
+                  </>
+                ) : (
+                  <>
+                    Browse the code behind <span className="marker-word">{project.name}</span>.
+                  </>
+                )}
+              </h2>
+              <div className="project-cta-actions">
+                {project.liveUrl ? (
+                  <Button asChild size="lg" className="portfolio-button primary-button">
+                    <a href={project.liveUrl} target="_blank" rel="noreferrer">
+                      Visit live site <ArrowUpRight aria-hidden="true" />
+                    </a>
+                  </Button>
+                ) : null}
+                {project.githubUrl ? (
+                  <Button
+                    asChild
+                    variant="outline"
+                    size="lg"
+                    className="portfolio-button secondary-button"
+                  >
+                    <a href={project.githubUrl} target="_blank" rel="noreferrer">
+                      View on GitHub <ArrowUpRight aria-hidden="true" />
+                    </a>
+                  </Button>
+                ) : null}
+              </div>
+            </section>
+          )}
 
           {previousProject && nextProject ? (
             <nav className="project-navigation" aria-label="Other projects" data-reveal>

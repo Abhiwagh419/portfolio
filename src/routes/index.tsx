@@ -11,6 +11,7 @@ import { SiteFooter } from "@/components/portfolio/site-footer";
 import { SiteHeader } from "@/components/portfolio/site-header";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
+import { pageSeo } from "@/lib/seo";
 import { useDynamicPage } from "@/hooks/use-dynamic-page";
 
 export const Route = createFileRoute("/")({
@@ -30,10 +31,10 @@ export const Route = createFileRoute("/")({
           "Final-year Computer Engineering diploma student in Mumbai, building full-stack products from screen to database.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/" },
       { name: "twitter:card", content: "summary_large_image" },
+      ...pageSeo("/").meta,
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: pageSeo("/").links,
   }),
 });
 

@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 
+import { personJsonLd, shareImageMeta } from "@/lib/seo";
 import appCss from "../styles.css?url";
 import { PortfolioNotFound } from "../components/portfolio/portfolio-not-found";
 
@@ -67,7 +68,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "theme-color", content: "#f4efe6" },
+      ...shareImageMeta(),
     ],
+    scripts: [{ type: "application/ld+json", children: personJsonLd() }],
     links: [
       {
         rel: "stylesheet",

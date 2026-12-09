@@ -20,7 +20,11 @@ export function SiteHeader() {
       </Link>
       <nav className="site-nav" aria-label="Main navigation">
         {navigation.map((item) => (
-          <a key={item.id} href={`/#${item.id}`}>
+          <a
+            key={item.id}
+            href={`/#${item.id}`}
+            className={item.id === "contact" ? "nav-cta" : undefined}
+          >
             {item.label}
           </a>
         ))}

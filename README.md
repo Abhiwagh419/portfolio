@@ -45,3 +45,8 @@ npm run build
 npx wrangler login
 npx wrangler deploy
 ```
+
+## Before you share the link
+
+1. Deploy the site, then set `siteUrl` in `src/data/site.ts` (for example `"https://abhishekwagh.dev"`). This turns on the share image (`public/og-image.png`), canonical URLs and the Person structured data. Until it is set, link previews on LinkedIn and WhatsApp will have no image.
+2. Add real project screenshots to `public/shots/` and point each `imageUrl` in `src/data/projects.ts` at them. Until a project has at least one screenshot, its page shows a "Visit live site" panel instead of the gallery.
