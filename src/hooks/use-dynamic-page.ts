@@ -6,7 +6,7 @@ import { useEffect } from "react";
  * and a gentle cursor tilt on the hero stamp. Everything is skipped for
  * visitors who prefer reduced motion, and content stays visible without JS.
  */
-export function useDynamicPage() {
+export function useDynamicPage(pageKey?: string) {
   useEffect(() => {
     const root = document.documentElement;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -122,5 +122,5 @@ export function useDynamicPage() {
     }
 
     return () => cleanups.forEach((fn) => fn());
-  }, []);
+  }, [pageKey]);
 }

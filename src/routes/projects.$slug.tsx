@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -6,6 +7,7 @@ import { ScreenshotPlaceholder } from "@/components/portfolio/screenshot-placeho
 import { SiteFooter } from "@/components/portfolio/site-footer";
 import { SiteHeader } from "@/components/portfolio/site-header";
 import { projects } from "@/data/projects";
+import { useDynamicPage } from "@/hooks/use-dynamic-page";
 
 export const Route = createFileRoute("/projects/$slug")({
   component: ProjectPage,
@@ -31,8 +33,34 @@ export const Route = createFileRoute("/projects/$slug")({
   },
 });
 
+function SplitTitle({ text }: { text: string }) {
+  const words = text.split(" ");
+  const starts = words.map((_, w) => words.slice(0, w).join("").length);
+  return (
+    <>
+      {words.map((word, w) => (
+        <span key={w}>
+          <span className="split-word" aria-hidden="true">
+            {Array.from(word).map((char, i) => (
+              <span
+                className="split-char"
+                key={i}
+                style={{ "--i": (starts[w] ?? 0) + i } as CSSProperties}
+              >
+                {char}
+              </span>
+            ))}
+          </span>
+          {w < words.length - 1 ? " " : null}
+        </span>
+      ))}
+    </>
+  );
+}
+
 function ProjectPage() {
   const { slug } = Route.useParams();
+  useDynamicPage(slug);
   const project = projects.find((item) => item.slug === slug);
 
   if (!project) return <PortfolioNotFound />;
@@ -43,15 +71,16 @@ function ProjectPage() {
 
   return (
     <div className="portfolio-site project-page">
+      <div className="scroll-progress" aria-hidden="true" />
       <SiteHeader />
-      <main id="main-content">
+      <main id="main-content" key={project.slug}>
         <section className="project-hero site-shell" aria-labelledby="project-title">
           <Link className="project-back-link" to="/">
             <ArrowLeft aria-hidden="true" /> All work
           </Link>
           <div className="project-hero-copy">
-            <h1 id="project-title" className="project-hero-title">
-              {project.name}
+            <h1 id="project-title" className="project-hero-title" aria-label={project.name}>
+              <SplitTitle text={project.name} />
             </h1>
             <p className="project-hero-tagline">{project.tagline}</p>
           </div>
@@ -81,7 +110,11 @@ function ProjectPage() {
           <p className="eyebrow">Stack</p>
           <div className="project-tags">
             {project.stack.map((technology) => (
-              <span className="stack-tag" key={technology}>
+              <span
+                className="stack-tag"
+                key={technology}
+                style={{ "--i": project.stack.indexOf(technology) } as CSSProperties}
+              >
                 {technology}
               </span>
             ))}
@@ -102,28 +135,30 @@ function ProjectPage() {
         </div>
 
         <div className="project-content site-shell">
-          <section className="project-copy-section">
+          <section className="project-copy-section" data-reveal>
             <h2>Overview</h2>
             <p>{project.overview}</p>
           </section>
-          <section className="project-copy-section">
+          <section className="project-copy-section" data-reveal>
             <h2>The problem</h2>
             <p>{project.problem}</p>
           </section>
-          <section className="project-copy-section">
+          <section className="project-copy-section" data-reveal>
             <h2>What I built</h2>
             <p>{project.solution}</p>
           </section>
-          <section className="project-copy-section">
+          <section className="project-copy-section" data-reveal>
             <h2>Technical decisions</h2>
             <ul>
-              {project.decisions.map((decision) => (
-                <li key={decision}>{decision}</li>
+              {project.decisions.map((decision, i) => (
+                <li key={decision} style={{ "--i": i } as CSSProperties}>
+                  {decision}
+                </li>
               ))}
             </ul>
           </section>
 
-          <section className="project-gallery" aria-labelledby="gallery-heading">
+          <section className="project-gallery" aria-labelledby="gallery-heading" data-reveal>
             <div className="gallery-heading">
               <div>
                 <h2 id="gallery-heading">Screenshots</h2>
@@ -134,19 +169,25 @@ function ProjectPage() {
             </div>
             <div className="gallery-grid">
               {project.screenshots.map((screenshot, shotIndex) => (
-                <ScreenshotPlaceholder
+                <div
+                  className="gallery-tile"
                   key={screenshot.id}
-                  label={`${project.name}: ${screenshot.label}`}
-                  accent={project.accent}
-                  tone={shotIndex}
-                  imageUrl={screenshot.imageUrl}
-                />
+                  data-reveal
+                  style={{ "--i": shotIndex } as CSSProperties}
+                >
+                  <ScreenshotPlaceholder
+                    label={`${project.name}: ${screenshot.label}`}
+                    accent={project.accent}
+                    tone={shotIndex}
+                    imageUrl={screenshot.imageUrl}
+                  />
+                </div>
               ))}
             </div>
           </section>
 
           {previousProject && nextProject ? (
-            <nav className="project-navigation" aria-label="Other projects">
+            <nav className="project-navigation" aria-label="Other projects" data-reveal>
               <Link
                 className="project-nav-link"
                 to="/projects/$slug"
