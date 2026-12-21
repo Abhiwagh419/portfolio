@@ -42,9 +42,9 @@ const lines: Segment[][] = [
   ],
   [
     ["p", "  "],
-    ["a", "openTo"],
+    ["a", "now"],
     ["p", ": "],
-    ["s", '"Internships 2027"'],
+    ["s", '"Intern @ Infinity"'],
     ["p", ","],
   ],
   [["p", "};"]],

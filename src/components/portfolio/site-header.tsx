@@ -3,6 +3,7 @@ import { site } from "@/data/site";
 
 const navigation = [
   { label: "Work", id: "work" },
+  { label: "Experience", id: "experience" },
   { label: "How I build", id: "how-i-build" },
   { label: "About", id: "about" },
   { label: "Contact", id: "contact" },

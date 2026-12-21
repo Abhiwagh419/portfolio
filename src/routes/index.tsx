@@ -11,6 +11,7 @@ import { SiteFooter } from "@/components/portfolio/site-footer";
 import { SiteHeader } from "@/components/portfolio/site-header";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
+import { CommandMenu, Journey, useLively } from "@/components/portfolio/lively";
 import { pageSeo } from "@/lib/seo";
 import { useDynamicPage } from "@/hooks/use-dynamic-page";
 
@@ -18,13 +19,13 @@ export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "Abhishek Wagh — Full-stack Product Builder" },
+      { title: "Abhishek Wagh: Full-stack Product Builder" },
       {
         name: "description",
         content:
           "Abhishek Wagh is an 18-year-old final-year Computer Engineering diploma student in Mumbai who builds full-stack products.",
       },
-      { property: "og:title", content: "Abhishek Wagh — Full-stack Product Builder" },
+      { property: "og:title", content: "Abhishek Wagh - Full-stack Product Builder" },
       {
         property: "og:description",
         content:
@@ -40,6 +41,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   useDynamicPage();
+  useLively();
   return (
     <div className="portfolio-site">
       <div className="scroll-progress" aria-hidden="true" />
@@ -50,11 +52,25 @@ function Index() {
       <main id="main-content">
         <section className="home-hero site-shell" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="eyebrow hero-eyebrow">18, studying computer engineering in Mumbai</p>
+            <p className="eyebrow hero-eyebrow hero-status">
+              <i aria-hidden="true" /> Interning at Infinity Automation Systems
+            </p>
             <h1 id="hero-title" className="hero-title">
               <span>Abhishek</span>
               <span className="hero-title-last">Wagh</span>
             </h1>
+            <p className="hero-roles">
+              <span className="sr-only">Full-stack developer</span>
+              <span className="roles-window" aria-hidden="true">
+                <span className="roles-track">
+                  {["Full-stack developer", "React builder", "API designer", "Full-stack developer"].map(
+                    (role, i) => (
+                      <b key={i}>{role}</b>
+                    ),
+                  )}
+                </span>
+              </span>
+            </p>
             <p className="hero-lede">
               I build full-stack products, from the first screen to the database behind it.
             </p>
@@ -90,12 +106,32 @@ function Index() {
               </a>
             </div>
           </div>
-          <aside className="hero-stamp" aria-label="Available for internships in 2027">
-            <span className="stamp-topline">Open to</span>
-            <span className="stamp-main">Internships</span>
-            <span className="stamp-bottomline">2027, Mumbai</span>
+          <aside
+            className="hero-stamp"
+            aria-label="Currently interning at Infinity Automation Systems"
+          >
+            <span className="stamp-topline">Now</span>
+            <span className="stamp-main">Interning</span>
+            <span className="stamp-bottomline">Infinity, Pune</span>
           </aside>
           <HeroCodeCard />
+          <ul className="hero-chips" aria-hidden="true">
+            {["React", "TypeScript", "Node.js", "PostgreSQL", "Python"].map((chip) => (
+              <li key={chip}>{chip}</li>
+            ))}
+          </ul>
+          <dl className="hero-stats">
+            {[
+              ["5", "projects"],
+              ["91.33%", "semester 4"],
+              ["2027", "diploma"],
+            ].map(([value, label]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
         <TechMarquee />
 
@@ -116,6 +152,35 @@ function Index() {
               </p>
             </div>
             <ProjectIndex />
+          </div>
+        </section>
+
+        <section
+          id="experience"
+          className="portfolio-section site-shell"
+          aria-labelledby="experience-heading"
+        >
+          <SectionLabel title="Experience" />
+          <div className="section-content">
+            <h2 id="experience-heading" className="section-heading" data-reveal>
+              Where I’m <span className="marker-word">working.</span>
+            </h2>
+            <div className="xp">
+              <article data-reveal>
+                <p className="eyebrow">Dec 2026 to present · Internship · Hybrid</p>
+                <h3>Full Stack Developer Intern</h3>
+                <p>Infinity Automation Systems Private Limited, Pune</p>
+              </article>
+              <article data-reveal>
+                <p className="eyebrow">Mar 2026 to Dec 2026</p>
+                <h3>Team member, InterVue</h3>
+                <p>Government Polytechnic Mumbai</p>
+                <p className="body-copy">
+                  Worked in a three-member team on full-stack development, architecture, real-time
+                  interviews and deployment of an AI recruitment platform.
+                </p>
+              </article>
+            </div>
           </div>
         </section>
 
@@ -163,6 +228,20 @@ function Index() {
         </section>
 
         <section
+          id="journey"
+          className="portfolio-section site-shell"
+          aria-labelledby="journey-heading"
+        >
+          <SectionLabel title="Journey" />
+          <div className="section-content">
+            <h2 id="journey-heading" className="section-heading" data-reveal>
+              The road <span className="marker-word">so far.</span>
+            </h2>
+            <Journey />
+          </div>
+        </section>
+
+        <section
           id="about"
           className="portfolio-section site-shell"
           aria-labelledby="about-heading"
@@ -193,7 +272,8 @@ function Index() {
               <div className="education-line">
                 <span className="eyebrow">Education</span>
                 <p>Diploma in Computer Engineering</p>
-                <p>Government Polytechnic Mumbai, 2024 to 2027</p>
+                <p>Government Polytechnic Mumbai (Bandra), 2024 to 2027</p>
+                <p>Semesters 1 to 3: 83.76%, 86.93%, 87.46%</p>
                 <p>
                   Semester 4:{" "}
                   <span data-count="91.33" data-decimals="2" data-suffix="%">
@@ -201,7 +281,7 @@ function Index() {
                   </span>
                 </p>
                 <p>
-                  Class 10:{" "}
+                  St. Mary’s Malankara High School, Class 10:{" "}
                   <span data-count="91.6" data-decimals="2" data-suffix="%">
                     91.60%
                   </span>
@@ -225,7 +305,7 @@ function Index() {
                 <span className="marker-word">problem to solve?</span>
               </h2>
               <p className="body-copy">
-                I’m looking for a software internship for 2027. I’d be glad to talk.
+                I’m currently interning as a full-stack developer. I’m always glad to talk.
               </p>
               <div className="contact-links">
                 <a className="direct-email ink-link" href={`mailto:${site.email}`}>
@@ -242,6 +322,7 @@ function Index() {
         </section>
       </main>
       <SiteFooter />
+      <CommandMenu email={site.email} github={site.githubUrl} />
     </div>
   );
 }

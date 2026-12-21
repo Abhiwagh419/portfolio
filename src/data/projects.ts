@@ -21,6 +21,8 @@ export type Project = {
   problem: string;
   solution: string;
   decisions: string[];
+  features: string[];
+  flow: string[];
   /** Base colour for the screenshot placeholders until real images are added. */
   accent: string;
   screenshots: ProjectScreenshot[];
@@ -61,6 +63,13 @@ export const projects: Project[] = [
       "A concession application means forms, staff approvals and repeated follow-ups, and the student rarely knows where it stands. I wanted one place where an application can be submitted, reviewed and tracked.",
     solution:
       "I built separate student and staff workflows with login, a status for every application, and a PostgreSQL database behind a Node and Express API. Applications expire automatically, and the whole thing is deployed and in use.",
+    features: [
+      "Student applications with live status tracking",
+      "Staff-side review and processing",
+      "Login for students and staff",
+      "Automatic expiry of applications",
+    ],
+    flow: ["React client", "Express API with JWT", "Prisma", "PostgreSQL"],
     decisions: [
       "Two roles, two workflows: students and staff each see only what they need.",
       "JWT-based authentication for both roles.",
@@ -89,6 +98,13 @@ export const projects: Project[] = [
       "Remote technical interviews raise two questions: is the right person on the other side, and how do you assess their code fairly without a shared screen? Our diploma project tries to answer both in one platform.",
     solution:
       "I worked on core frontend and backend features: candidate and recruiter workflows, API integration, authentication and database operations, the Monaco-based coding environment, and the candidate identity-verification feature. The team also integrated AI-powered evaluation and interview features.",
+    features: [
+      "Candidate and recruiter workflows",
+      "Collaborative coding in Monaco Editor",
+      "Candidate identity verification",
+      "AI-powered candidate evaluation",
+    ],
+    flow: ["React client", "Node and Express API", "MongoDB", "Gemini API"],
     decisions: [
       "Monaco Editor for browser-based coding assessments that feel like a real editor.",
       "MediaPipe for candidate identity verification during interviews.",
@@ -116,6 +132,13 @@ export const projects: Project[] = [
       "Making something personal for a birthday, an anniversary or a farewell usually means a generic card or a lot of design work. I wanted a builder where the person only has to bring the photos and the words.",
     solution:
       "The editor renders pages from 26 content block types and 76 templates, including galleries, timelines, quizzes, countdowns and guest interaction. A Hono API with Cloudflare D1 stores the pages, and publishing controls decide who can see them and when.",
+    features: [
+      "Guided creation flow and visual page editor",
+      "26 content block types and 76 templates",
+      "Private pages, passwords, scheduled unlock and expiry",
+      "WhatsApp links, QR codes and story images",
+    ],
+    flow: ["React editor", "Hono API with Zod", "Cloudflare D1", "Shared page"],
     decisions: [
       "One modular block renderer, so a new block type slots into every template.",
       "Zod schemas validate content on the way in, and D1 migrations track every schema change.",
@@ -144,6 +167,13 @@ export const projects: Project[] = [
       "A roster is a scheduling problem, not a calendar. Each process needs a set number of eligible people on certain days, while employees have weekly offs and leave, and different processes follow different operating calendars.",
     solution:
       "Orbit solves the whole month at once with a min-cost maximum-flow scheduler, then a separate validator re-checks the result. A change-impact preview suggests replacements when someone becomes unavailable, and the manager decides what to apply.",
+    features: [
+      "Monthly roster generation",
+      "Separate rule validator",
+      "Replacement suggestions when someone drops out",
+      "Publishing only when validation passes",
+    ],
+    flow: ["Rules and leave", "Min-cost max-flow scheduler", "Validator", "Supabase PostgreSQL"],
     decisions: [
       "Hard rules (availability, eligibility, one shift a day, minimum coverage) can never be overridden by preferences.",
       "A separate validator recalculates demand instead of trusting the generator.",
@@ -172,6 +202,13 @@ export const projects: Project[] = [
       "A single fake-or-real score is hard to trust. I wanted to pair a model's prediction with evidence a person can inspect.",
     solution:
       "A ResNet18 classifier gives the prediction, and Grad-CAM shows which parts of the image drove it. The app also extracts image metadata, computes cryptographic hashes and runs Error Level Analysis. A Flask backend serves a React interface that generates the report.",
+    features: [
+      "ResNet18 image classification",
+      "Grad-CAM visual explanations",
+      "Metadata, hashing and Error Level Analysis",
+      "Report generation",
+    ],
+    flow: ["Image upload", "Flask API", "Model and forensic checks", "Report"],
     decisions: [
       "Grad-CAM heatmaps so a prediction can be questioned instead of just accepted.",
       "Forensic signals (metadata, hashing, Error Level Analysis) alongside the model.",

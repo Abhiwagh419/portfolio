@@ -150,6 +150,22 @@ function ProjectPage() {
             <p>{project.solution}</p>
           </section>
           <section className="project-copy-section" data-reveal>
+            <h2>Key features</h2>
+            <ul>
+              {project.features.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
+          <section className="project-copy-section" data-reveal>
+            <h2>How it works</h2>
+            <ol>
+              {project.flow.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ol>
+          </section>
+          <section className="project-copy-section" data-reveal>
             <h2>Technical decisions</h2>
             <ul>
               {project.decisions.map((decision, i) => (
