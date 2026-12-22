@@ -4,6 +4,14 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PortfolioNotFound } from "@/components/portfolio/portfolio-not-found";
 import { ScreenshotPlaceholder } from "@/components/portfolio/screenshot-placeholder";
+import { DOOR_COLORS } from "@/components/portfolio/lively";
+import {
+  FeatureCards,
+  NextDoor,
+  Pipeline,
+  ProjectRail,
+  ProjectStats,
+} from "@/components/portfolio/project-sections";
 import { SiteFooter } from "@/components/portfolio/site-footer";
 import { SiteHeader } from "@/components/portfolio/site-header";
 import { projects } from "@/data/projects";
@@ -70,9 +78,10 @@ function ProjectPage() {
   const index = projects.findIndex((item) => item.slug === project.slug);
   const previousProject = projects[(index + projects.length - 1) % projects.length];
   const nextProject = projects[(index + 1) % projects.length];
+  const tint = DOOR_COLORS[index % DOOR_COLORS.length] ?? "#d9442a";
 
   return (
-    <div className="portfolio-site project-page">
+    <div className="portfolio-site project-page" style={{ "--tint": tint } as CSSProperties}>
       <div className="scroll-progress" aria-hidden="true" />
       <SiteHeader />
       <main id="main-content" key={project.slug}>
@@ -86,6 +95,9 @@ function ProjectPage() {
             </h1>
             <p className="project-hero-tagline">{project.tagline}</p>
           </div>
+          <span className="project-hero-index" aria-hidden="true">
+            {String(index + 1).padStart(2, "0")}
+          </span>
           <p className="project-hero-stamp">{project.status.toUpperCase()}</p>
         </section>
 
@@ -136,38 +148,48 @@ function ProjectPage() {
           ) : null}
         </div>
 
+        <ProjectStats
+          stats={[
+            [project.features.length, "key features"],
+            [project.stack.length, "technologies"],
+            [project.flow.length, "steps, end to end"],
+          ]}
+        />
+
         <div className="project-content site-shell">
-          <section className="project-copy-section" data-reveal>
+          <ProjectRail
+            items={[
+              ["overview", "Overview"],
+              ["problem", "Problem"],
+              ["built", "What I built"],
+              ["features", "Features"],
+              ["flow", "How it works"],
+              ["decisions", "Decisions"],
+            ]}
+          />
+          <section className="project-copy-section" id="overview" data-reveal>
             <h2>Overview</h2>
             <p>{project.overview}</p>
           </section>
-          <section className="project-copy-section" data-reveal>
+          <section className="project-copy-section" id="problem" data-reveal>
             <h2>The problem</h2>
             <p>{project.problem}</p>
           </section>
-          <section className="project-copy-section" data-reveal>
+          <section className="project-copy-section" id="built" data-reveal>
             <h2>What I built</h2>
             <p>{project.solution}</p>
           </section>
-          <section className="project-copy-section" data-reveal>
+          <section className="project-copy-section" id="features" data-reveal>
             <h2>Key features</h2>
-            <ul>
-              {project.features.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+            <FeatureCards items={project.features} />
           </section>
-          <section className="project-copy-section" data-reveal>
+          <section className="project-copy-section" id="flow" data-reveal>
             <h2>How it works</h2>
-            <ol>
-              {project.flow.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ol>
+            <Pipeline steps={project.flow} />
           </section>
-          <section className="project-copy-section" data-reveal>
+          <section className="project-copy-section" id="decisions" data-reveal>
             <h2>Technical decisions</h2>
-            <ul>
+            <ul className="decision-list">
               {project.decisions.map((decision, i) => (
                 <li key={decision} style={{ "--i": i } as CSSProperties}>
                   {decision}
@@ -243,24 +265,11 @@ function ProjectPage() {
           )}
 
           {previousProject && nextProject ? (
-            <nav className="project-navigation" aria-label="Other projects" data-reveal>
-              <Link
-                className="project-nav-link"
-                to="/projects/$slug"
-                params={{ slug: previousProject.slug }}
-              >
-                <span className="project-nav-label">← Previous project</span>
-                <strong>{previousProject.name}</strong>
-              </Link>
-              <Link
-                className="project-nav-link"
-                to="/projects/$slug"
-                params={{ slug: nextProject.slug }}
-              >
-                <span className="project-nav-label">Next project →</span>
-                <strong>{nextProject.name}</strong>
-              </Link>
-            </nav>
+            <NextDoor
+              previous={previousProject}
+              next={nextProject}
+              color={DOOR_COLORS[(index + 1) % DOOR_COLORS.length] ?? tint}
+            />
           ) : null}
         </div>
       </main>

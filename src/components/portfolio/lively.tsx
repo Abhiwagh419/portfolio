@@ -113,7 +113,7 @@ export function CommandMenu({ email, github }: { email: string; github: string }
   );
 }
 
-const DOOR_COLORS = ["#d9442a", "#2f5d8a", "#6f9a7d", "#d9772b", "#5b5f77"];
+export const DOOR_COLORS = ["#d9442a", "#2f5d8a", "#6f9a7d", "#d9772b", "#5b5f77"];
 
 type DoorProject = {
   slug: string;
