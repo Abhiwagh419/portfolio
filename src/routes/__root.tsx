@@ -53,14 +53,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Abhishek Wagh - Computer Engineering Student" },
+      { title: "Abhishek Wagh — Computer Engineering Student" },
       {
         name: "description",
         content:
           "Abhishek Wagh is a Mumbai-based Computer Engineering student building full-stack products.",
       },
-      { property: "og:site_name", content: "Abhishek Wagh - Portfolio" },
-      { property: "og:title", content: "Abhishek Wagh - Computer Engineering Student" },
+      { property: "og:site_name", content: "Abhishek Wagh — Portfolio" },
+      { property: "og:title", content: "Abhishek Wagh — Computer Engineering Student" },
       {
         property: "og:description",
         content:
@@ -83,7 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
       },
-      { rel: "icon", href: "/favicon.png", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],
   }),
   shellComponent: RootShell,

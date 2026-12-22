@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -108,6 +109,168 @@ export function CommandMenu({ email, github }: { email: string; github: string }
           {copied ? "Email copied" : "Copy email"}
         </button>
       </dialog>
+    </>
+  );
+}
+
+const DOOR_COLORS = ["#d9442a", "#2f5d8a", "#6f9a7d", "#d9772b", "#5b5f77"];
+
+type DoorProject = {
+  slug: string;
+  name: string;
+  tagline: string;
+  overview: string;
+  stack: string[];
+  features: string[];
+  flow: string[];
+  liveUrl: string | null;
+};
+
+/** One door per project. Opening a door floods it with light and reveals the project. */
+export function Doors({ projects }: { projects: DoorProject[] }) {
+  const [open, setOpen] = useState(-1);
+  const wraps = useRef<(HTMLDivElement | null)[]>([]);
+  const navigate = useNavigate();
+  const p = projects[open];
+
+  const dive = async (slug: string) => {
+    const wrap = wraps.current[open];
+    const go = () => navigate({ to: "/projects/$slug", params: { slug } });
+    if (!wrap || reduced()) return void go();
+    let r = wrap.getBoundingClientRect();
+    if (r.top < 90 || r.bottom > innerHeight - 20) {
+      wrap.scrollIntoView({ block: "center", behavior: "smooth" });
+      await new Promise((done) => setTimeout(done, 800));
+      r = wrap.getBoundingClientRect();
+    }
+    const cx = r.left + r.width / 2,
+      cy = r.top + r.height * 0.6;
+    const page = document.querySelector<HTMLElement>("main");
+    const veil = document.createElement("div");
+    veil.className = "door-dive";
+    Object.assign(veil.style, {
+      left: `${r.left}px`,
+      top: `${r.top}px`,
+      width: `${r.width}px`,
+      height: `${r.height}px`,
+      transformOrigin: `50% ${((cy - r.top) / r.height) * 100}%`,
+    });
+    document.body.append(veil);
+    const scale = Math.max(innerWidth / r.width, innerHeight / r.height) * 3.2;
+    const ease = "cubic-bezier(0.75, 0, 0.9, 0.4)";
+    const settle = () =>
+      new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    page?.animate(
+      [
+        { transformOrigin: `${cx}px ${cy + scrollY}px`, transform: "scale(1)" },
+        { transformOrigin: `${cx}px ${cy + scrollY}px`, transform: "scale(1.6)" },
+      ],
+      { duration: 1300, easing: ease },
+    );
+    veil
+      .animate([{ transform: "scale(1)" }, { transform: `scale(${scale})` }], {
+        duration: 1300,
+        easing: ease,
+        fill: "forwards",
+      })
+      .finished.then(() => go())
+      .then(settle)
+      .then(() => {
+        window.scrollTo(0, 0);
+        document.querySelector<HTMLElement>("main")?.animate(
+          [
+            { transform: "scale(1.22)", opacity: 0, filter: "blur(10px)" },
+            { transform: "scale(1)", opacity: 1, filter: "blur(0)" },
+          ],
+          { duration: 1500, easing: "cubic-bezier(0.16, 0.7, 0.2, 1)" },
+        );
+        return veil.animate([{ opacity: 1 }, { opacity: 0 }], {
+          duration: 1100,
+          delay: 150,
+          easing: "ease-out",
+          fill: "forwards",
+        }).finished;
+      })
+      .then(() => veil.remove())
+      .catch(() => veil.remove());
+    window.setTimeout(() => veil.remove(), 6000);
+  };
+
+  return (
+    <>
+      <div className="doors">
+        {projects.map((project, i) => (
+          <div
+            key={project.slug}
+            ref={(el) => {
+              wraps.current[i] = el;
+            }}
+            className={`door-wrap${open === i ? " open" : ""}`}
+            style={{ "--door": DOOR_COLORS[i % DOOR_COLORS.length] } as CSSProperties}
+            data-reveal
+          >
+            <div className="door-inside" aria-hidden="true"></div>
+            <button
+              type="button"
+              className="door"
+              aria-expanded={open === i}
+              aria-label={`${open === i ? "Close" : "Open"} the door to ${project.name}`}
+              onClick={() => setOpen(open === i ? -1 : i)}
+            >
+              <span className="door-plate">{project.name}</span>
+            </button>
+          </div>
+        ))}
+      </div>
+      <div className="door-detail" aria-live="polite">
+        {p ? (
+          <div key={p.slug} className="door-detail-body">
+            <div>
+              <h3>{p.name}</h3>
+              <p className="body-copy">{p.overview}</p>
+              <p className="path-line">{p.flow.join("  →  ")}</p>
+              <ul className="door-chips">
+                {p.stack.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+              <div className="door-links">
+                <Link
+                  to="/projects/$slug"
+                  params={{ slug: p.slug }}
+                  className="portfolio-button primary"
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                    e.preventDefault();
+                    void dive(p.slug);
+                  }}
+                >
+                  Walk through the door
+                </Link>
+                {p.liveUrl ? (
+                  <a
+                    className="portfolio-button secondary"
+                    href={p.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Live site
+                  </a>
+                ) : null}
+              </div>
+            </div>
+            <ul className="door-features">
+              {p.features.map((f, n) => (
+                <li key={f} style={{ "--i": n } as CSSProperties}>
+                  {f}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <p className="door-hint">Tap a door to step inside a project.</p>
+        )}
+      </div>
     </>
   );
 }

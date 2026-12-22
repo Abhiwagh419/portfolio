@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, Github, Instagram, Linkedin, Mail, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { HeroCodeCard } from "@/components/portfolio/hero-code-card";
 import { TechMarquee } from "@/components/portfolio/tech-marquee";
 import { ContactForm } from "@/components/portfolio/contact-form";
 import { CopyEmailButton } from "@/components/portfolio/copy-email-button";
@@ -11,7 +10,8 @@ import { SiteFooter } from "@/components/portfolio/site-footer";
 import { SiteHeader } from "@/components/portfolio/site-header";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
-import { CommandMenu, Journey, useLively } from "@/components/portfolio/lively";
+import { HeroCodeCard } from "@/components/portfolio/hero-code-card";
+import { CommandMenu, Doors, Journey, useLively } from "@/components/portfolio/lively";
 import { pageSeo } from "@/lib/seo";
 import { useDynamicPage } from "@/hooks/use-dynamic-page";
 
@@ -19,13 +19,13 @@ export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "Abhishek Wagh: Full-stack Product Builder" },
+      { title: "Abhishek Wagh : Full-stack Product Builder" },
       {
         name: "description",
         content:
           "Abhishek Wagh is an 18-year-old final-year Computer Engineering diploma student in Mumbai who builds full-stack products.",
       },
-      { property: "og:title", content: "Abhishek Wagh - Full-stack Product Builder" },
+      { property: "og:title", content: "Abhishek Wagh : Full-stack Product Builder" },
       {
         property: "og:description",
         content:
@@ -56,18 +56,24 @@ function Index() {
               <i aria-hidden="true" /> Interning at Infinity Automation Systems
             </p>
             <h1 id="hero-title" className="hero-title">
-              <span>Abhishek</span>
-              <span className="hero-title-last">Wagh</span>
+              <span className="hero-hi">Hi, I’m</span>
+              <span className="hero-title-last">Abhishek.</span>
             </h1>
             <p className="hero-roles">
+              <span aria-hidden="true">I am a</span>
               <span className="sr-only">Full-stack developer</span>
-              <span className="roles-window" aria-hidden="true">
-                <span className="roles-track">
-                  {["Full-stack developer", "React builder", "API designer", "Full-stack developer"].map(
-                    (role, i) => (
+              <span className="roles-tag">
+                <span className="roles-window" aria-hidden="true">
+                  <span className="roles-track">
+                    {[
+                      "Full-stack developer",
+                      "React builder",
+                      "API designer",
+                      "Full-stack developer",
+                    ].map((role, i) => (
                       <b key={i}>{role}</b>
-                    ),
-                  )}
+                    ))}
+                  </span>
                 </span>
               </span>
             </p>
@@ -114,7 +120,12 @@ function Index() {
             <span className="stamp-main">Interning</span>
             <span className="stamp-bottomline">Infinity, Pune</span>
           </aside>
-          <HeroCodeCard />
+          <div className="hero-stack">
+            <figure className="hero-photo">
+              <img src="/portrait.jpg" alt="Abhishek Wagh" width={480} height={600} />
+            </figure>
+            <HeroCodeCard />
+          </div>
           <ul className="hero-chips" aria-hidden="true">
             {["React", "TypeScript", "Node.js", "PostgreSQL", "Python"].map((chip) => (
               <li key={chip}>{chip}</li>
@@ -152,6 +163,20 @@ function Index() {
               </p>
             </div>
             <ProjectIndex />
+          </div>
+        </section>
+
+        <section
+          id="doors"
+          className="portfolio-section site-shell"
+          aria-labelledby="doors-heading"
+        >
+          <SectionLabel title="Projects" />
+          <div className="section-content">
+            <h2 id="doors-heading" className="section-heading" data-reveal>
+              Magic happens <span className="marker-word">behind the doors.</span>
+            </h2>
+            <Doors projects={projects} />
           </div>
         </section>
 
@@ -235,7 +260,7 @@ function Index() {
           <SectionLabel title="Journey" />
           <div className="section-content">
             <h2 id="journey-heading" className="section-heading" data-reveal>
-              The road <span className="marker-word">so far.</span>
+              Let’s go <span className="marker-word">back in time.</span>
             </h2>
             <Journey />
           </div>
@@ -300,9 +325,9 @@ function Index() {
           <div className="section-content contact-content">
             <div className="contact-intro" data-reveal>
               <h2 id="contact-heading" className="section-heading">
-                Have a good
+                Got a project?
                 <br />
-                <span className="marker-word">problem to solve?</span>
+                <span className="marker-word">Let’s build it together.</span>
               </h2>
               <p className="body-copy">
                 I’m currently interning as a full-stack developer. I’m always glad to talk.
