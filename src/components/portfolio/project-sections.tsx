@@ -37,10 +37,14 @@ export function ProjectRail({ items }: { items: [string, string][] }) {
 
 function CountUp({ to }: { to: number }) {
   const ref = useRef<HTMLElement>(null);
-  const [n, setN] = useState(reduced() ? to : 0);
+  const [n, setN] = useState(0);
   useEffect(() => {
     const el = ref.current;
-    if (!el || reduced()) return;
+    if (!el) return;
+    if (reduced()) {
+      setN(to);
+      return;
+    }
     let raf = 0;
     const io = new IntersectionObserver(([entry]) => {
       if (!entry?.isIntersecting) return;
