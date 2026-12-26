@@ -9,6 +9,8 @@ const navigation = [
   { label: "Contact", id: "contact" },
 ];
 
+import { ThemeToggle } from "@/components/portfolio/theme-toggle";
+
 export function SiteHeader() {
   return (
     <header className="site-header site-shell">
@@ -29,6 +31,7 @@ export function SiteHeader() {
             {item.label}
           </a>
         ))}
+        <ThemeToggle />
       </nav>
     </header>
   );

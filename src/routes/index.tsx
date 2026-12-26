@@ -122,7 +122,17 @@ function Index() {
           </aside>
           <div className="hero-stack">
             <figure className="hero-photo">
-              <img src="/portrait.jpg" alt="Abhishek Wagh" width={480} height={600} />
+              <picture>
+                <source srcSet="/portrait.webp" type="image/webp" />
+                <img
+                  src="/portrait.jpg"
+                  alt="Abhishek Wagh"
+                  width={480}
+                  height={600}
+                  fetchPriority="high"
+                  decoding="async"
+                />
+              </picture>
             </figure>
             <HeroCodeCard />
           </div>
@@ -274,14 +284,18 @@ function Index() {
           <SectionLabel title="About" />
           <div className="section-content about-content">
             <div className="portrait-frame" data-reveal>
-              <img
-                className="portrait-image"
-                src="/portrait.jpg"
-                alt="Abhishek Wagh"
-                width="720"
-                height="867"
-                loading="lazy"
-              />
+              <picture>
+                <source srcSet="/portrait.webp" type="image/webp" />
+                <img
+                  className="portrait-image"
+                  src="/portrait.jpg"
+                  alt="Abhishek Wagh"
+                  width="720"
+                  height="867"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </picture>
               <span className="portrait-caption">Mumbai, 2026</span>
             </div>
             <div className="about-copy" data-reveal>

@@ -1,0 +1,9 @@
+{
+  "name": "Abhishek Wagh, Full-stack Product Builder",
+  "short_name": "Abhishek Wagh",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4efe6",
+  "theme_color": "#f4efe6",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

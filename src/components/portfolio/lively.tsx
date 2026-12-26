@@ -1,3 +1,4 @@
+import { toggleTheme } from "@/components/portfolio/theme-toggle";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
@@ -99,6 +100,9 @@ export function CommandMenu({ email, github }: { email: string; github: string }
         <a href={github} target="_blank" rel="noreferrer">
           Open GitHub
         </a>
+        <button type="button" onClick={() => toggleTheme()}>
+          Switch theme
+        </button>
         <button
           type="button"
           onClick={(e) => {
