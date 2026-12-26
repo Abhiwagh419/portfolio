@@ -19,10 +19,11 @@ export function pageSeo(path: string) {
 }
 
 export function shareImageMeta() {
-  const image = absoluteUrl("/og-image.png");
+  const image = absoluteUrl("/og-share.png");
   if (!image) return [];
   return [
     { property: "og:image", content: image },
+    { property: "og:image:type", content: "image/png" },
     { property: "og:image:width", content: "1200" },
     { property: "og:image:height", content: "630" },
     { property: "og:image:alt", content: "Abhishek Wagh, full-stack product builder from Mumbai" },
