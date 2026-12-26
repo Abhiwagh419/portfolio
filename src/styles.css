@@ -2454,3 +2454,16 @@ html {
 .theme-switching::view-transition-old(root) { z-index: 1; }
 .theme-switching::view-transition-new(root) { z-index: 2; }
 @media (max-width: 800px) { .theme-toggle { margin-left: 4px; } }
+
+/* Internship */
+.internship { padding: 1.75rem 0; border-top: 1px solid var(--foreground); }
+.internship h3 { font-size: clamp(1.75rem, 3.4vw, 2.75rem); margin-bottom: 0.25rem; }
+.internship-company { font-size: 1.15rem; margin: 0 0 1rem; }
+.internship-progress { height: 8px; margin-top: 1.5rem; border-radius: 99px; background: var(--rule); overflow: hidden; }
+.internship-progress span { display: block; height: 100%; border-radius: inherit; background: var(--vermilion); transition: width 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s; }
+.internship-meta { margin: 0.5rem 0 0; font: 0.8rem var(--font-mono, monospace); opacity: 0.7; }
+.internship-label { margin: 1.5rem 0 0.5rem; font: 0.75rem var(--font-mono, monospace); text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.7; }
+.internship-scope { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.internship-scope li { padding: 0.3rem 0.8rem; border: 1px solid var(--foreground); border-radius: 99px; font-size: 0.9rem; transition: background 0.2s, color 0.2s; }
+.internship-scope li:hover { background: var(--foreground); color: var(--background); }
+@media (prefers-reduced-motion: reduce) { .internship-progress span { transition: none; } }

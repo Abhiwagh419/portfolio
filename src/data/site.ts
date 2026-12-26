@@ -2,7 +2,7 @@ export const site = {
   name: "Abhishek Wagh",
   fullName: "Abhishek Chintamani Wagh",
   // Replace with the real address after the first deploy.
-  siteUrl: "",
+  siteUrl: "https://portfolio-abhishek-wagh.vercel.app/",
   email: "wabhi2009@gmail.com",
   phone: "+91 98678 34785",
   phoneHref: "tel:+919867834785",

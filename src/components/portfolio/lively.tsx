@@ -34,7 +34,10 @@ const steps = [
   ["2024", "Started the Computer Engineering diploma at Government Polytechnic Mumbai, Bandra."],
   ["Mar 2026", "Joined a three-member team building InterVue, an AI recruitment platform."],
   ["Sep 2026", "Tech Quiz, INFINITY FORUM 2026 at Government Polytechnic Thane (participation)."],
-  ["Dec 2026", "Full Stack Developer Intern at Infinity Automation Systems, Pune (hybrid)."],
+  [
+    "Dec 2026",
+    "Started a six-month Full Stack Developer internship at Infinity Automation Systems, Pune (hybrid), running to June 2027.",
+  ],
 ];
 
 /** Timeline whose line draws itself as you scroll. */

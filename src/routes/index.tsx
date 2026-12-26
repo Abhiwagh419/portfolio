@@ -11,6 +11,7 @@ import { SiteHeader } from "@/components/portfolio/site-header";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
 import { HeroCodeCard } from "@/components/portfolio/hero-code-card";
+import { Internship } from "@/components/portfolio/internship";
 import { CommandMenu, Doors, Journey, useLively } from "@/components/portfolio/lively";
 import { pageSeo } from "@/lib/seo";
 import { useDynamicPage } from "@/hooks/use-dynamic-page";
@@ -201,11 +202,7 @@ function Index() {
               Where I’m <span className="marker-word">working.</span>
             </h2>
             <div className="xp">
-              <article data-reveal>
-                <p className="eyebrow">Dec 2026 to present · Internship · Hybrid</p>
-                <h3>Full Stack Developer Intern</h3>
-                <p>Infinity Automation Systems Private Limited, Pune</p>
-              </article>
+              <Internship />
               <article data-reveal>
                 <p className="eyebrow">Mar 2026 to Dec 2026</p>
                 <h3>Team member, InterVue</h3>
